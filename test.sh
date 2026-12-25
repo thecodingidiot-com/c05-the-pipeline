@@ -229,6 +229,9 @@ run_heredoc_suite() {
     check_heredoc "heredoc: cat | wc -l" \
         "STOP" "$input" "cat | wc -l" "cat" "wc -l"
 
+    check_heredoc "heredoc: a longer word is not the limiter" \
+        "STOP" "$(printf 'alpha\nSTOPPED\nbeta\n')" "cat" "cat"
+
     check_heredoc "heredoc: sort | uniq" \
         "STOP" "$(printf 'beta\nalpha\nbeta\ngamma\n')" "sort | uniq" "sort" "uniq"
 }

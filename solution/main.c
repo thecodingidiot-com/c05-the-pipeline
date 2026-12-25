@@ -38,7 +38,9 @@ static int heredoc(char *limiter)
     if (pipe(fd) < 0) { perror("pipe"); exit(1); }
     line = tci_getline(STDIN_FILENO);
     while (line) {
-        if (tci_strncmp(line, limiter, tci_strlen(limiter)) == 0) {
+        len = tci_strlen(limiter);
+        if (tci_strncmp(line, limiter, len) == 0
+                && (line[len] == '\n' || line[len] == '\0')) {
             free(line);
             break;
         }
