@@ -41,7 +41,7 @@ $(UTIL): $(UTIL_OBJS)
 	$(AR) $(UTIL) $(UTIL_OBJS)
 
 $(NAME): $(PIPE_OBJS) $(LIBNAME) $(UTIL)
-	$(CC) $(BUILD) $(PIPE_OBJS) -L. -ltci -ltciutil -o $(NAME)
+	$(CC) $(BUILD) $(PIPE_OBJS) -L. -ltciutil -ltci -o $(NAME)
 
 %.o: %.c
 	$(CC) $(CFLAGS) $(BUILD) -c $< -o $@
