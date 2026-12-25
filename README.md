@@ -50,7 +50,7 @@ The program accepts two forms:
   `getenv("PATH")` on `:` and prepending each directory.
 - Wait for all children. Exit with cmdN's exit status.
 - If a command is not found or not executable, exit 127.
-- If `infile` cannot be opened, exit 1 without forking.
+- If `infile` exists and cannot be opened, exit 1 without forking.
 - If `outfile` cannot be opened or created, exit 1 without forking.
 - Represent the command chain as a `t_list` of `char **` argv arrays.
 
