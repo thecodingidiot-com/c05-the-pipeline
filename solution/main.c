@@ -45,9 +45,9 @@ static int heredoc(char *limiter)
             break;
         }
         len = tci_strlen(line);
-        write(fd[1], line, len);
+        if (write(fd[1], line, len) < 0) { perror("write"); exit(1); }
         if (len == 0 || line[len - 1] != '\n')  /* last line may lack one */
-            write(fd[1], "\n", 1);
+            if (write(fd[1], "\n", 1) < 0) { perror("write"); exit(1); }
         free(line);
         line = tci_getline(STDIN_FILENO);
     }
